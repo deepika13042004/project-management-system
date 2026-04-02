@@ -1,0 +1,13 @@
+<div class="app-shell">
+  <header class="app-header">
+    <h1>Project Management System</h1>
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/projects" routerLinkActive="active">Projects</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <router-outlet></router-outlet>
+  </main>
+</div>

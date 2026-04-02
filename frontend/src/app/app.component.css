@@ -1,0 +1,21 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.app-header nav {
+  display: flex;
+  gap: 12px;
+}
+
+.app-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+}

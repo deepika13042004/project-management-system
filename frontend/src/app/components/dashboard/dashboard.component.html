@@ -1,0 +1,37 @@
+<div class="box">
+  <h2>Project Dashboard</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h3>{{ projects.length }}</h3>
+      <p class="small-text">Total projects</p>
+    </div>
+    <div class="box">
+      <h3>{{ activeProjects }}</h3>
+      <p class="small-text">Active projects</p>
+    </div>
+    <div class="box">
+      <h3>{{ completedProjects }}</h3>
+      <p class="small-text">Completed projects</p>
+    </div>
+  </div>
+</div>
+<hr />
+<div class="box">
+  <h3>Live project status</h3>
+  <div *ngIf="projects.length === 0">No projects found.</div>
+  <div *ngFor="let project of projects" class="box">
+    <div class="row row-between">
+      <div>
+        <h4>{{ project.name }}</h4>
+        <p class="small-text">{{ project.description }}</p>
+      </div>
+      <span class="badge {{ project.status }}">{{ project.status }}</span>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" [style.width.%]="project.progress || 0"></div>
+    </div>
+    <div class="small-text gap-top">
+      Budget: {{ project.budget | currency:'INR' }} | Actual: {{ project.actual_cost | currency:'INR' }}
+    </div>
+  </div>
+</div>

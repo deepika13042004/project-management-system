@@ -1,0 +1,72 @@
+<div *ngIf="project" class="box">
+  <h2>{{ project.name }}</h2>
+  <div class="small-text">{{ project.description }}</div>
+  <div class="row row-between gap-top small-text">
+    <span class="badge {{ project.status }}">{{ project.status }}</span>
+    <div>Start: {{ (project.start_date | date:'dd-MM-yyyy') }}</div>
+    <div>Due: {{ (project.due_date | date:'dd-MM-yyyy') }}</div>
+  </div>
+  <div class="small-text gap-top">
+    Budget: {{ project.budget | currency:'INR' }} | Actual: {{ project.actual_cost | currency:'INR' }}
+  </div>
+</div>
+
+<div class="box">
+  <h3>Add task</h3>
+  <div>
+    <span class="label">Title</span>
+    <input [(ngModel)]="newTask.title" placeholder="" />
+  </div>
+  <div>
+    <span class="label">Priority</span>
+    <select [(ngModel)]="newTask.priority">
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+  </div>
+  <div class="gap-top">
+    <span class="label">Description</span>
+    <textarea [(ngModel)]="newTask.description" rows="3" placeholder="Description"></textarea>
+  </div>
+  <div class="gap-top">
+    <span class="label">Due date</span>
+    <input type="date" [(ngModel)]="newTask.due_date" />
+  </div>
+  <div class="gap-top">
+    <span class="label">Assign to</span>
+    <select [(ngModel)]="newTask.assignee_id">
+      <option [ngValue]="null">Assign to</option>
+      <option *ngFor="let user of users" [ngValue]="user.id">{{ user.name }}</option>
+    </select>
+  </div>
+  <div class="gap-top">
+    <button (click)="addTask()">Create task</button>
+  </div>
+</div>
+
+<div class="box">
+  <h3>Task board</h3>
+  <div *ngIf="tasks.length === 0">No tasks yet for this project.</div>
+  <div class="grid-2">
+    <div *ngFor="let task of tasks" class="task-card">
+      <div class="row row-between">
+        <div>
+          <h4>{{ task.title }}</h4><br>
+          <div class="small-text">{{ task.description }}</div>
+        </div>
+        <span class="badge {{ task.priority.toLowerCase() }}">{{ task.priority }}</span>
+      </div>
+      <div class="small-text gap-top">
+        Due: {{ task.due_date || 'N/A' }}<br />
+        Assignee: {{ getAssigneeName(task) }}<br />
+        Status: <span class="badge {{ task.status }}">{{ task.status }}</span>
+      </div>
+      <div class="gap-top">
+        <button class="btn-secondary" (click)="updateStatus(task, 'todo')">Todo</button>
+        <button class="btn-secondary" (click)="updateStatus(task, 'in-progress')">In progress</button>
+        <button class="btn-secondary" (click)="updateStatus(task, 'completed')">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
